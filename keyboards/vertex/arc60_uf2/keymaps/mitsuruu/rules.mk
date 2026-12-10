@@ -1,1 +1,2 @@
 VIA_ENABLE = no
+OS_DETECTION_ENABLE = yes
