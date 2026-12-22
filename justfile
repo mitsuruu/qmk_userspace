@@ -8,21 +8,21 @@ default:
     @just --list --unsorted
 
 [private]
-qmk goal board *args:
-    qmk {{ goal }} -km mitsuruu -kb {{ board }} {{ args }}
+qmk goal board keymap *args:
+    qmk {{ goal }} -kb {{ board }} -km {{ keymap }} {{ args }}
 
 [group('compile')]
-compile board *args: (qmk "compile" board args)
+compile board keymap="mitsuruu" *args: (qmk "compile" board keymap args)
 
 [group('compile')]
-compile-db board *args: (qmk "compile" board "--compiledb" args)
+compile-db board keymap="mitsuruu" *args: (qmk "compile" board keymap "--compiledb" args)
 
 [group('compile')]
 compile-all *args:
     qmk userspace-compile {{ args }}
 
 [group('flash')]
-flash board *args: (qmk "flash" board args)
+flash board keymap="mitsuruu" *args: (qmk "flash" board keymap args)
 
 [group('util')]
 clean:
